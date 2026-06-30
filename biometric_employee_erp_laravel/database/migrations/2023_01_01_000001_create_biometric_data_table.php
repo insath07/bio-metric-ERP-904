@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('biometric_data', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('employee_id')->unique()->constrained()->cascadeOnDelete();
+            $table->enum('biometric_type', ['fingerprint', 'face_id'])->default('fingerprint');
+            $table->string('biometric_template')->unique();
+            $table->string('device_code')->nullable();
+            $table->timestamp('registered_at')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('biometric_data');
+    }
+};
